@@ -38,6 +38,40 @@
                 </div>
             </section>
 
+            <section class="share-tool" aria-labelledby="share-title">
+                <h2 id="share-title">生成分享链接</h2>
+                <p class="share-intro">选一封祝福，填上收件人和你的名字，生成专属链接发给对方。对方打开后，祝福页会自动写上你们的名字。</p>
+                <form id="shareForm" class="share-form">
+                    <label class="share-field">祝福
+                        <select id="sharePage">
+                            <option value="01-mid-autumn.html">01 · 中秋快乐</option>
+                            <option value="02-new-year.html">02 · 新岁启封</option>
+                            <option value="03-birthday.html">03 · 生日快乐</option>
+                            <option value="04-valentine.html">04 · 怦然心动</option>
+                            <option value="05-mothers-day.html">05 · 妈妈，节日快乐</option>
+                            <option value="06-fathers-day.html">06 · 爸爸，节日快乐</option>
+                            <option value="07-graduation.html">07 · 毕业快乐</option>
+                            <option value="08-thanksgiving.html">08 · 感恩有你</option>
+                            <option value="09-anniversary.html">09 · 周年快乐</option>
+                            <option value="10-peace.html">10 · 平安喜乐</option>
+                        </select>
+                    </label>
+                    <label class="share-field">收件人
+                        <input id="shareTo" type="text" placeholder="例如：小明" autocomplete="off">
+                    </label>
+                    <label class="share-field">署名
+                        <input id="shareFrom" type="text" placeholder="例如：小红" autocomplete="off">
+                    </label>
+                    <button type="submit" class="share-button">生成链接</button>
+                </form>
+                <div class="share-result" id="shareResult" hidden>
+                    <input id="shareLink" type="text" readonly aria-label="分享链接">
+                    <button type="button" class="share-button" id="shareCopy">复制链接</button>
+                    <a id="shareOpen" class="share-open" href="#" target="_blank" rel="noopener">打开预览</a>
+                    <p class="share-tip" id="shareTip" role="status"></p>
+                </div>
+            </section>
+
             <section id="collection" class="wish-grid" aria-label="十封祝福">
                 <a class="wish-card" href="01-mid-autumn.html" data-theme="mid-autumn">
                     <div class="mini-scene" aria-hidden="true">
@@ -233,5 +267,53 @@
     </div>
 
     <script src="assets/gallery.js?v=20260924-strong"></script>
+    <script>
+    // 祝福分享链接生成：拼出 ?to=收件人&from=署名，祝福页会自动填入名字。
+    (function () {
+      var form = document.getElementById("shareForm");
+      var result = document.getElementById("shareResult");
+      var linkInput = document.getElementById("shareLink");
+      var openLink = document.getElementById("shareOpen");
+      var copyButton = document.getElementById("shareCopy");
+      var tip = document.getElementById("shareTip");
+      if (!form || !result) {
+        return;
+      }
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var page = document.getElementById("sharePage").value;
+        var to = document.getElementById("shareTo").value.trim();
+        var from = document.getElementById("shareFrom").value.trim();
+        var params = new URLSearchParams();
+        if (to) {
+          params.set("to", to);
+        }
+        if (from) {
+          params.set("from", from);
+        }
+        var query = params.toString();
+        var url = new URL(page + (query ? "?" + query : ""), window.location.href).href;
+        linkInput.value = url;
+        openLink.href = url;
+        result.hidden = false;
+        tip.textContent = "";
+      });
+      copyButton.addEventListener("click", function () {
+        function done(ok) {
+          tip.textContent = ok ? "已复制，可以发给对方了。" : "复制失败，请手动复制上面的链接。";
+        }
+        linkInput.select();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(linkInput.value).then(function () { done(true); }, function () { done(false); });
+        } else {
+          try {
+            done(document.execCommand("copy"));
+          } catch (error) {
+            done(false);
+          }
+        }
+      });
+    })();
+    </script>
 </body>
 </html>
