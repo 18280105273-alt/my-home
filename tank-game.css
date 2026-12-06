@@ -1918,3 +1918,28 @@ kbd {
     top: 84px;
   }
 }
+
+/* 新手教程 */
+.guide-row {
+  margin-top: 14px;
+}
+
+.guide-button {
+  min-height: 44px;
+  font-size: 13px;
+}
+
+.guide-panel {
+  text-align: center;
+}
+
+.guide-note {
+  margin: 4px 0 0;
+  padding: 12px 14px;
+  border-left: 2px solid var(--amber);
+  background: rgba(225, 179, 74, 0.065);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: left;
+}

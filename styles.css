@@ -974,3 +974,81 @@ button {
     gap: 8px;
   }
 }
+
+/* 脑电项目可视化 */
+.eeg-visual {
+  margin-top: 36px;
+  padding: 30px 28px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 24px rgba(81, 55, 47, 0.05);
+}
+
+.eeg-visual h3 {
+  font-family: "Noto Serif SC", serif;
+  font-size: 1.5rem;
+  color: var(--primary-deep);
+}
+
+.eeg-note {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.eeg-bars {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.eeg-bar-row {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 90px;
+  align-items: center;
+  gap: 14px;
+}
+
+.eeg-bar-label {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.eeg-bar-track {
+  height: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(157, 79, 63, 0.12);
+}
+
+.eeg-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), var(--primary));
+}
+
+.eeg-bar-value {
+  font-family: "Noto Serif SC", serif;
+  font-size: 1.15rem;
+  color: var(--primary-deep);
+  text-align: right;
+}
+
+.eeg-footnote {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 700px) {
+  .eeg-bar-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .eeg-bar-value {
+    text-align: left;
+  }
+}

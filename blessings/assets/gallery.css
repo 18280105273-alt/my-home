@@ -970,3 +970,123 @@ button:focus-visible {
         transition: none !important;
     }
 }
+
+/* 分享链接生成 */
+.share-tool {
+    margin-top: 34px;
+    padding: 28px;
+    border: 1px solid var(--page-line);
+    border-radius: 8px;
+    background: var(--page-panel);
+    box-shadow: 0 22px 70px rgba(0, 0, 0, 0.18);
+}
+
+.share-tool h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+}
+
+.share-intro {
+    margin: 10px 0 0;
+    color: var(--page-muted);
+    line-height: 1.8;
+}
+
+.share-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: end;
+    margin-top: 20px;
+}
+
+.share-field {
+    display: grid;
+    gap: 7px;
+    color: var(--page-muted);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+}
+
+.share-field select,
+.share-field input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--page-line);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--page-ink);
+    font: inherit;
+    font-size: 14px;
+    letter-spacing: normal;
+}
+
+.share-field select:focus,
+.share-field input:focus {
+    border-color: rgba(239, 199, 109, 0.6);
+    outline: none;
+}
+
+.share-button {
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid rgba(239, 199, 109, 0.55);
+    border-radius: 6px;
+    background: rgba(239, 199, 109, 0.12);
+    color: var(--gold);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+}
+
+.share-button:hover {
+    background: rgba(239, 199, 109, 0.2);
+}
+
+.share-result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.share-result[hidden] {
+    display: none;
+}
+
+.share-result input {
+    flex: 1 1 240px;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid var(--page-line);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--page-ink);
+    font: inherit;
+    font-size: 13px;
+}
+
+.share-open {
+    color: var(--gold);
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.share-tip {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--page-muted);
+    font-size: 13px;
+}
+
+@media (max-width: 760px) {
+    .share-form {
+        grid-template-columns: 1fr;
+    }
+}
