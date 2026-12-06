@@ -225,6 +225,56 @@
                   双人在线对战
                 </button>
               </div>
+              <div class="mode-row guide-row">
+                <button class="secondary-button guide-button" id="guideButton" type="button">
+                  新手教程 · 第一次玩先看这里
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="overlay" id="guideOverlay" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+            <div class="overlay-panel guide-panel">
+              <p class="overlay-kicker">新手教程</p>
+              <h2 id="guideTitle">第一次玩？先看这五步</h2>
+              <p class="overlay-copy">学会下面这些，就能开始战斗。</p>
+
+              <div class="briefing-grid" aria-label="新手教程步骤">
+                <article class="briefing-item">
+                  <span class="briefing-icon">01</span>
+                  <div>
+                    <h3>驾驶移动</h3>
+                    <p><kbd>WASD</kbd> 或 <kbd>方向键</kbd></p>
+                  </div>
+                </article>
+                <article class="briefing-item">
+                  <span class="briefing-icon">02</span>
+                  <div>
+                    <h3>瞄准射击</h3>
+                    <p>鼠标瞄准，点击或按住开火</p>
+                  </div>
+                </article>
+                <article class="briefing-item">
+                  <span class="briefing-icon">03</span>
+                  <div>
+                    <h3>冲击波</h3>
+                    <p><kbd>空格</kbd> 清除近身炮弹并击退敌军</p>
+                  </div>
+                </article>
+                <article class="briefing-item">
+                  <span class="briefing-icon">04</span>
+                  <div>
+                    <h3>暂停战斗</h3>
+                    <p><kbd>Esc</kbd> 或 <kbd>P</kbd></p>
+                  </div>
+                </article>
+              </div>
+
+              <p class="guide-note">手机上没有键盘：左摇杆控制移动，右摇杆控制瞄准和开火，右侧圆按钮释放冲击波。</p>
+
+              <div class="button-row">
+                <button class="primary-button" id="guideCloseButton" type="button">知道了，开始战斗</button>
+              </div>
             </div>
           </div>
 
@@ -349,5 +399,6 @@
 
     <script src="mqtt.min.js" defer></script>
     <script src="tank-game.js" defer></script>
+    <script src="tank-guide.js" defer></script>
   </body>
 </html>
